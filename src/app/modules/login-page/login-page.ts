@@ -1,11 +1,12 @@
 import { Component, Inject, OnInit, OnDestroy, inject } from '@angular/core';
 import { MasterPage } from '../master-page/master-page';
-import { FormBuilder, ReactiveFormsModule } from '@angular/forms';
+import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';
 import { validate } from '@angular/forms/signals';
 import { MasterServices } from '../master-services';
 import { pipe, Subject, takeUntil } from 'rxjs'
 import { rxResource } from '@angular/core/rxjs-interop';
 import { error } from 'console';
+import { CommonModule } from '@angular/common';
 
 @Component({
   imports: [ReactiveFormsModule],
@@ -18,18 +19,17 @@ export class LoginPage implements OnDestroy {
   destory$ = new Subject();
   masterService = inject(MasterServices);
   loginForm = this.form.group({
-    userName: [''],
-    password: ['']
+    userName: ['',[Validators.email,Validators.required,Validators.pattern(/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/)]],
+    password: ['',[Validators.required,Validators.pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{8,}$/)]]
   })
   submit() {
-    console.log("dsgffigjri");
-
+    console.log("sdfghjkl")
     let user = this.loginForm.get('userName')!.value;
     let pass = this.loginForm.get('password')!.value;
     this.masterService.getLogin(user, pass).pipe(takeUntil(this.destory$)).subscribe({
       next: (res: any) => {
         if (res.result) {
-          // console.log("welcome")
+        
 
         } else {
           console.log("")

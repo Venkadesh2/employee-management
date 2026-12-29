@@ -15,16 +15,32 @@
 
          <!-- form -->
           <div>
-            <form action="" class="flex flex-col gap-3 w-[100%] h-[10%]" [formGroup]="loginForm">
+            <form action="" class="flex flex-col gap-3 w-full h-[10%]" [formGroup]="loginForm">
                 <div class="flex flex-col ">
                     <label for="userName" class=" text-base mb-3 md:text-xl text-[#7c7b7b] ">username</label>
                     <input class=" w-full bg-[#F1EFE8] rounded-lg p-2  md:rounded-2xl md:p-3 outline-0 border border-[#7c7b7b] " type="text" placeholder="Enter  your name " formControlName="userName">
+                    @if (loginForm.get('userName')?.hasError('required') && loginForm.get('userName')?.touched) {
+                    <p class="text-xs md:text-base text-red-600 font-medium "> Enter email is required</p>
+                    }
+                    @else if (loginForm.get('userName')?.hasError('pattern')) {
+                        <p class="text-xs md:text-base text-red-600 font-medium ">
+                            It should be a email format
+                        </p>
+                    }
                 </div>
                 <div>
                     <label for="userName"  class=" text-base mb-3 md:text-xl text-[#7c7b7b] ">Password</label>
                     <input type="text" class=" w-full bg-[#F1EFE8] rounded-lg p-2  md:rounded-2xl md:p-3 outline-0 border border-[#7c7b7b] " placeholder="Enter  your Password " formControlName="password">
+                     @if (loginForm.get('password')?.hasError('required') && loginForm.get('password')?.touched) {
+                    <p class="text-xs md:text-base text-red-600 font-medium "> Enter password is required</p>
+                    }
+                    @else if (loginForm.get('password')?.hasError('pattern')) {
+                        <p class="text-xs md:text-base text-red-600 font-medium ">
+                            It should be more than 8 character and 1 uppercase, 1 lowercase, 1 spicalcase ,1 number
+                        </p>
+                    }
                 </div>
-                <button class="bg-[#D85A30] p-3 rounded-2xl text-xl text-white font-medium mt-4"(click)="submit()">Sigin in</button>
+                <button class="bg-[#D85A30] p-3 rounded-2xl text-xl text-white font-medium mt-4"(click)="submit()" [disabled]="loginForm.invalid">Sigin in</button>
             </form>
           </div>
 
